@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DebateMate</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><strong>DebateMate</strong><nav><button id="dash" class="ghost" hidden>Dashboard</button><button id="logout" class="ghost" hidden>Logout</button></nav></header>
+<main>
+<section id="auth">
+  <div class="stage">
+    <h1>Argue better. Speak better.</h1>
+    <p class="bubble you">Online classes are better than offline.</p>
+    <p class="bubble ai">Really? Then why do so many students switch off their cameras and drift away?</p>
+  </div>
+  <div class="panel">
+  <div class="tabs">
+    <button type="button" id="tabLogin" class="active">Login</button>
+    <button type="button" id="tabRegister">Register</button>
+  </div>
+  <form id="authForm">
+    <label id="nameRow" hidden>Name (required)<input id="name" autocomplete="name"></label>
+    <label>Email<input id="email" type="email" required autocomplete="email"></label>
+    <label>Password<input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
+    <label class="check"><input type="checkbox" id="peek"> Show password</label>
+    <button id="authBtn">Login</button>
+  </form>
+  </div>
+</section>
+<section id="setup" class="panel" hidden>
+  <h1>What are we debating today?</h1>
+  <label>Topic<input id="topic" maxlength="200" placeholder="AI will take away more jobs than it creates"></label>
+  <label>Your side<select id="stance"><option>For</option><option>Against</option></select></label>
+  <label>Difficulty<select id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label>
+  <div class="chips">
+    <button type="button">AI makes humans smarter</button>
+    <button type="button">Online classes are better than offline classes</button>
+    <button type="button">Social media does more harm than good</button>
+  </div>
+  <button id="start">Start debate</button>
+</section>
+<section id="debate" hidden>
+  <div class="versus">
+    <span class="side you">You: <b id="mySide"></b></span><span class="vs">vs</span><span class="side ai">AI: <b id="aiSide"></b></span>
+  </div>
+  <h2 id="title"></h2>
+  <div id="chat"></div>
+  <div class="composer">
+  <textarea id="text" rows="3" maxlength="1500" placeholder="Type your argument"></textarea>
+  <div class="row"><button id="send">Send argument</button><button id="end" class="ghost">End and get report</button></div>
+  </div>
+</section>
+<section id="report" class="panel" hidden></section>
+<section id="dashboard" class="panel" hidden>
+  <h2>Your progress</h2>
+  <div id="stats" class="grid"></div>
+  <div id="trend"></div>
+  <h2>Past debates</h2>
+  <div id="history"></div>
+  <button id="newDebate">Start a new debate</button>
+</section>
+<p id="status" role="status"></p>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
