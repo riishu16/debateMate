@@ -22,8 +22,8 @@ exports.message = async (req, res) => {
   if (!text || text.length > 1500) return res.status(400).json({ error: 'Your argument must be 1-1500 characters' });
   const s = await find(req);
   if (s.report) return res.status(400).json({ error: 'This debate has already ended' });
-  const history = s.messages.slice(-6).map(m => ({ role: m.role, content: m.content }));
-  const reply = await groq([{ role: 'system', content: opponent(s) }, ...history, { role: 'user', content: text }]);
+  const history = s.messages.slice(-12).map(m => ({ role: m.role, content: m.content }));
+  const reply = await groq([{ role: 'system', content: opponent(s) }, ...history, { role: 'system', content: opponent.reminder(s) }, { role: 'user', content: text }], { temperature: 0.4 });
   s.messages.push({ role: 'user', content: text }, { role: 'assistant', content: reply });
   await s.save();
   res.json({ reply });

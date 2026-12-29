@@ -5,6 +5,10 @@ const show = id => {
   ['auth', 'setup', 'debate', 'report', 'dashboard'].forEach(x => $(x).hidden = x !== id);
   $('logout').hidden = $('dash').hidden = id === 'auth';
 };
+const showSides = stance => {
+  $('mySide').textContent = stance === 'For' ? 'I agree' : 'I disagree';
+  $('aiSide').textContent = stance === 'For' ? 'I disagree' : 'I agree';
+};
 const add = (parent, text, cls) => {
   const el = document.createElement('div');
   el.className = cls; el.style.whiteSpace = 'pre-wrap'; el.textContent = text; $(parent).append(el);
@@ -70,8 +74,7 @@ $('authForm').onsubmit = async e => {
 on('start', async () => {
   debateId = (await api('/debates', { topic: $('topic').value, userStance: $('stance').value, difficulty: $('difficulty').value })).id;
   $('title').textContent = $('topic').value;
-  $('mySide').textContent = $('stance').value;
-  $('aiSide').textContent = $('stance').value === 'For' ? 'Against' : 'For';
+  showSides($('stance').value);
   show('debate');
 });
 
@@ -134,8 +137,7 @@ const resume = (id, debate) => {
   debateId = id;
   $('chat').replaceChildren(); $('text').value = ''; $('status').textContent = '';
   $('title').textContent = debate.topic;
-  $('mySide').textContent = debate.userStance;
-  $('aiSide').textContent = debate.userStance === 'For' ? 'Against' : 'For';
+  showSides(debate.userStance);
   for (const m of debate.messages) add('chat', m.content, m.role === 'user' ? 'msg user' : 'msg');
   show('debate');
 };

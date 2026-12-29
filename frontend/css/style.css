@@ -483,3 +483,21 @@ main > #report { max-width: 1400px; }
   #report .card li { font-size: 16px; }
   #report .again { font-size: 18px; }
 }
+
+/* ===== Phone layout ===== */
+@media (max-width: 760px) {
+  header { padding: 10px 12px; gap: 8px; }
+  header strong { padding: 3px 10px; font-size: 20px; }
+  nav button, header button { padding: 6px 10px; font-size: 13px; }
+  main { padding: 12px 10px; justify-content: flex-start; }
+  h2 { font-size: 20px; }
+  .msg { max-width: 90%; margin: 8px 0; padding: 10px 13px; font-size: 15px; }
+  .composer { bottom: 6px; padding: 8px; }
+  .composer textarea { height: 56px; margin: 0; padding: 8px; }
+  .row button { padding: 9px 8px; font-size: 14px; }
+  #dashboard { padding: 14px; }
+  #stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #stats .card { padding: 8px; font-size: 12px; line-height: 1.3; }
+  #stats .card > b { font-size: 26px; }
+  #trend { min-height: 140px; }
+}
