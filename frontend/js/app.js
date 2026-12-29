@@ -32,11 +32,24 @@ const on = (id, fn) => $(id).onclick = async () => {
 let mode = 'login';
 const setMode = m => {
   mode = m;
-  $('nameRow').hidden = m === 'login';
+  $('nameRow').hidden = m !== 'register';
+  $('otpRow').hidden = m === 'login';
+  $('forgot').hidden = m !== 'login';
   $('tabLogin').classList.toggle('active', m === 'login');
   $('tabRegister').classList.toggle('active', m === 'register');
-  $('authBtn').textContent = m === 'login' ? 'Login' : 'Create account';
-  $('status').textContent = '';
+  $('passLabel').textContent = m === 'reset' ? 'New password' : 'Password';
+  $('authBtn').textContent = { login: 'Login', register: 'Create account', reset: 'Reset password' }[m];
+  $('otp').required = m !== 'login';
+  $('otp').value = $('password').value = $('status').textContent = '';
+};
+$('forgot').onclick = () => setMode('reset');
+$('sendOtp').onclick = async () => {
+  $('sendOtp').disabled = true; $('status').textContent = 'Sending OTP...';
+  try {
+    const { message } = await api('/auth/send-otp', { email: $('email').value.trim(), purpose: mode });
+    $('status').textContent = message;
+  } catch (err) { $('status').textContent = err.message; }
+  $('sendOtp').disabled = false;
 };
 $('tabLogin').onclick = () => setMode('login');
 $('tabRegister').onclick = () => setMode('register');
@@ -47,7 +60,7 @@ $('authForm').onsubmit = async e => {
   e.preventDefault();
   $('authBtn').disabled = true; $('status').textContent = 'Please wait...';
   try {
-    const data = await api('/auth/' + mode, { name: $('name').value.trim(), email: $('email').value.trim(), password: $('password').value });
+    const data = await api('/auth/' + (mode === 'reset' ? 'reset-password' : mode), { otp: $('otp').value.trim(), name: $('name').value.trim(), email: $('email').value.trim(), password: $('password').value });
     token = data.token; sessionStorage.setItem('token', token);
     $('status').textContent = ''; show('setup');
   } catch (err) { $('status').textContent = err.message; }

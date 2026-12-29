@@ -23,9 +23,14 @@
   <form id="authForm">
     <label id="nameRow" hidden>Name (required)<input id="name" autocomplete="name"></label>
     <label>Email<input id="email" type="email" required autocomplete="email"></label>
-    <label>Password<input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
+    <div id="otpRow" hidden>
+      <button type="button" id="sendOtp" class="ghost">Send OTP</button>
+      <label>OTP<input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code from your email"></label>
+    </div>
+    <label><span id="passLabel">Password</span><input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
     <label class="check"><input type="checkbox" id="peek"> Show password</label>
     <button id="authBtn">Login</button>
+    <p><button type="button" id="forgot" class="ghost">Forgot password?</button></p>
   </form>
   </div>
 </section>
