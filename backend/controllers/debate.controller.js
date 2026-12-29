@@ -43,5 +43,10 @@ exports.end = async (req, res) => {
   res.json(s.report);
 };
 
+exports.get = async (req, res) => {
+  const { _id, topic, userStance, messages, report } = await find(req);
+  res.json({ id: _id, topic, userStance, messages, report });
+};
+
 exports.history = async (req, res) =>
   res.json(await Session.find({ user: req.userId }).select('topic report.overall createdAt').sort('-createdAt'));

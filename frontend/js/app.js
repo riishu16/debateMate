@@ -110,6 +110,7 @@ const renderReport = report => {
     const card = el(scores, 'div', 'card');
     el(card, 'span', '', name); el(card, 'b', '', report[key]);
     el(el(card, 'div', 'bar'), 'i', '').style.width = `${Number(report[key]) || 0}%`;
+    if (report.reasons?.[key]) el(card, 'p', '', report.reasons[key]);
   }
   const notes = el(box, 'div', 'grid');
   for (const key of ['strengths', 'weaknesses', 'suggestions']) {
@@ -128,6 +129,16 @@ const newDebate = () => {
   $('chat').replaceChildren(); $('topic').value = ''; $('text').value = ''; $('status').textContent = ''; show('setup');
 };
 $('newDebate').onclick = newDebate;
+
+const resume = (id, debate) => {
+  debateId = id;
+  $('chat').replaceChildren(); $('text').value = ''; $('status').textContent = '';
+  $('title').textContent = debate.topic;
+  $('mySide').textContent = debate.userStance;
+  $('aiSide').textContent = debate.userStance === 'For' ? 'Against' : 'For';
+  for (const m of debate.messages) add('chat', m.content, m.role === 'user' ? 'msg user' : 'msg');
+  show('debate');
+};
 
 on('dash', async () => {
   const list = await api('/debates/history', null, 'GET');
@@ -152,10 +163,13 @@ on('dash', async () => {
   for (const d of list) {
     const row = el($('history'), 'button', 'past');
     el(row, 'span', '', `${d.topic} (${new Date(d.createdAt).toLocaleDateString('en-IN')})`);
-    el(row, 'b', '', d.report ? `${d.report.overall}/100` : 'Not finished');
-    row.disabled = !d.report;
+    el(row, 'b', '', d.report ? `${d.report.overall}/100` : 'Continue');
     row.onclick = async () => {
-      try { renderReport(await api(`/debates/${d._id}/end`)); }
+      try {
+        const debate = await api(`/debates/${d._id}`, null, 'GET');
+        if (debate.report) renderReport(debate.report);
+        else resume(d._id, debate);
+      }
       catch (e) { $('status').textContent = e.message; }
     };
   }
