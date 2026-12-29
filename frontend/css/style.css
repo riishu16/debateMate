@@ -464,3 +464,22 @@ main > #dashboard {
   #report, #dashboard { display: flex; flex-direction: column; align-items: stretch; }
   #report .ring { align-self: center; }
 }
+
+/* ===== Bigger, readable report ===== */
+main { min-height: calc(100vh - 100px); }
+main:has(#report:not([hidden])) { max-width: 1432px; }
+main > #report { max-width: 1400px; }
+@media (min-width: 1100px) {
+  #report { grid-template-columns: 230px 1fr; gap: 18px 26px; padding: 28px; }
+  #report .ring { width: 220px; height: 220px; }
+  #report .ring b { font-size: 68px; }
+  #report .ring span { font-size: 18px; }
+  #report .grid { gap: 14px; }
+  #report .card { padding: 16px 18px; font-size: 18px; }
+  #report .card > b { font-size: 28px; }
+  #report .bar { height: 9px; }
+  #report .card p { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+  #report .card h3 { font-size: 20px; }
+  #report .card li { font-size: 16px; }
+  #report .again { font-size: 18px; }
+}
